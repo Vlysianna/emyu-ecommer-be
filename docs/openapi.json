@@ -1,0 +1,178 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Emyu E-Commerce API",
+    "version": "1.0.0",
+    "description": "API documentation for Emyu e-commerce platform. All endpoints use Bearer token authentication (Sanctum)."
+  },
+  "servers": [
+    { "url": "http://localhost/api" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/register": {
+      "post": {
+        "summary": "Register a new user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "phone": { "type": "string" }
+                },
+                "required": ["name", "email", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User registered" }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "Login and get token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["email", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful, returns token" }
+        }
+      }
+    },
+    "/logout": {
+      "post": {
+        "summary": "Logout (revoke token)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Logged out" }
+        }
+      }
+    },
+    "/products": {
+      "get": { "summary": "List all products", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create product", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/products/{id}": {
+      "get": { "summary": "Get product by ID", "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update product", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete product", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    "/categories": {
+      "get": { "summary": "List all categories", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create category", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/categories/{id}": {
+      "get": { "summary": "Get category by ID", "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update category", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete category", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/carts": {
+      "get": { "summary": "List all carts", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create cart", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/carts/{id}": {
+      "get": { "summary": "Get cart by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update cart", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete cart", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/cart-items": {
+      "get": { "summary": "List all cart items", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create cart item", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/cart-items/{id}": {
+      "get": { "summary": "Get cart item by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update cart item", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete cart item", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/orders": {
+      "get": { "summary": "List all orders", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create order", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/orders/{id}": {
+      "get": { "summary": "Get order by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update order", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete order", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/order-items": {
+      "get": { "summary": "List all order items", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create order item", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/order-items/{id}": {
+      "get": { "summary": "Get order item by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update order item", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete order item", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/payments": {
+      "get": { "summary": "List all payments", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create payment", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/payments/{id}": {
+      "get": { "summary": "Get payment by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update payment", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete payment", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/reviews": {
+      "get": { "summary": "List all reviews", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create review", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/reviews/{id}": {
+      "get": { "summary": "Get review by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update review", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete review", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/shipping-addresses": {
+      "get": { "summary": "List all shipping addresses", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create shipping address", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/shipping-addresses/{id}": {
+      "get": { "summary": "Get shipping address by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update shipping address", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete shipping address", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    },
+    
+    "/users": {
+      "get": { "summary": "List all users", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create user (admin only)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Created" } } }
+    },
+    "/users/{id}": {
+      "get": { "summary": "Get user by ID", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update user (admin only)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete user (admin only)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" } } }
+    }
+  }
+}

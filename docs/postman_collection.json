@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "emyu-ecommerce-api-collection",
+    "name": "Emyu E-Commerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Full documentation for all endpoints in the Emyu e-commerce API. Set {{base_url}} and {{token}} as environment variables."
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/register", "host": [ "{{base_url}}" ], "path": [ "register" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password\",\n  \"phone\": \"08123456789\"\n}"
+            },
+            "description": "Register a new user."
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/login", "host": [ "{{base_url}}" ], "path": [ "login" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "description": "Login and get Bearer token."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/logout", "host": [ "{{base_url}}" ], "path": [ "logout" ] },
+            "description": "Logout and revoke token."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/products", "host": [ "{{base_url}}" ], "path": [ "products" ] },
+            "description": "Get all products."
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/products", "host": [ "{{base_url}}" ], "path": [ "products" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kaos Custom\",\n  \"description\": \"Kaos custom keren\",\n  \"price\": 100000,\n  \"category_id\": \"<category_id>\",\n  \"is_customizable\": true\n}"
+            },
+            "description": "Create a new product."
+          }
+        },
+        {
+          "name": "Get Product",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/products/:id", "host": [ "{{base_url}}" ], "path": [ "products", ":id" ] },
+            "description": "Get product by ID."
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/products/:id", "host": [ "{{base_url}}" ], "path": [ "products", ":id" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kaos Custom Updated\"\n}"
+            },
+            "description": "Update product by ID."
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/products/:id", "host": [ "{{base_url}}" ], "path": [ "products", ":id" ] },
+            "description": "Delete product by ID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/categories", "host": [ "{{base_url}}" ], "path": [ "categories" ] },
+            "description": "Get all categories."
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/categories", "host": [ "{{base_url}}" ], "path": [ "categories" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"T-Shirt\"\n}"
+            },
+            "description": "Create a new category."
+          }
+        },
+        {
+          "name": "Get Category",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/categories/:id", "host": [ "{{base_url}}" ], "path": [ "categories", ":id" ] },
+            "description": "Get category by ID."
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/categories/:id", "host": [ "{{base_url}}" ], "path": [ "categories", ":id" ] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"T-Shirt Updated\"\n}"
+            },
+            "description": "Update category by ID."
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{base_url}}/categories/:id", "host": [ "{{base_url}}" ], "path": [ "categories", ":id" ] },
+            "description": "Delete category by ID."
+          }
+        }
+      ]
+    }
+  ]
+}
